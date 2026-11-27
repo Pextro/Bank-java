@@ -22,7 +22,7 @@ public class AgenciaController {
         return ResponseEntity.status(HttpStatus.CREATED).body(agencia);
     }
 
-    @GetMapping("/read/{codigo}")
+    @GetMapping("/read")
     public Agencia ler(@PathVariable int codigo) {
         return agenciaService.read(codigo);
     }
@@ -32,12 +32,12 @@ public class AgenciaController {
         return agenciaService.readAll();
     }
 
-    @PutMapping("/{codigo}")
+    @PutMapping("/update")
     public Agencia atualizar(@PathVariable int codigo, @RequestBody Agencia novaAgencia) {
         return agenciaService.update(codigo, novaAgencia);
     }
 
-    @DeleteMapping("/{codigo}")
+    @DeleteMapping("/delete")
     public String deletar(@PathVariable int codigo) {
         agenciaService.delete(codigo);
         return "Agência removida com sucesso!";

@@ -14,13 +14,13 @@ public class ClienteController {
     @Autowired
     private ClienteService clienteService;
 
-    @PostMapping
+    @PostMapping("/create")
     public String criar(@RequestBody Cliente cliente) {
         clienteService.create(cliente);
         return "Cliente cadastrado com sucesso!";
     }
 
-    @GetMapping("/{cpf}")
+    @GetMapping("/read")
     public Cliente ler(@PathVariable String cpf) {
         return clienteService.read(cpf);
     }
@@ -30,12 +30,12 @@ public class ClienteController {
         return clienteService.readAll();
     }
 
-    @PutMapping("/{cpf}")
+    @PutMapping("/update")
     public Cliente atualizar(@PathVariable String cpf, @RequestBody Cliente novoCliente) {
         return clienteService.update(cpf, novoCliente);
     }
 
-    @DeleteMapping("/{cpf}")
+    @DeleteMapping("/delete")
     public String deletar(@PathVariable String cpf) {
         clienteService.delete(cpf);
         return "Cliente removido com sucesso!";

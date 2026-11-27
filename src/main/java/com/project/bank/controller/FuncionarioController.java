@@ -14,28 +14,28 @@ public class FuncionarioController {
     @Autowired
     private FuncionarioService funcionarioService;
 
-    @PostMapping
+    @PostMapping("/create")
     public String criar(@RequestBody Funcionario funcionario) {
         funcionarioService.create(funcionario);
         return "Funcionário criado com sucesso!";
     }
 
-    @GetMapping("/{cpf}")
+    @GetMapping("/read")
     public Funcionario ler(@PathVariable String cpf) {
         return funcionarioService.read(cpf);
     }
 
-    @GetMapping
+    @GetMapping("/readAll")
     public Set<Funcionario> listarTodos() {
         return funcionarioService.readAll();
     }
 
-    @PutMapping("/{cpf}")
+    @PutMapping("/update")
     public Funcionario atualizar(@PathVariable String cpf, @RequestBody Funcionario novoFuncionario) {
         return funcionarioService.update(cpf, novoFuncionario);
     }
 
-    @DeleteMapping("/{cpf}")
+    @DeleteMapping("/delete")
     public String deletar(@PathVariable String cpf) {
         funcionarioService.delete(cpf);
         return "Funcionário deletado com sucesso!";
